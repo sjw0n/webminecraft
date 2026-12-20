@@ -1,0 +1,16 @@
+# 만들어지는 것 / 개인 환경 / 큰 파일
+out/
+extracted/
+assets_tree/
+tmp/
+pylibs/
+__pycache__/
+*.pyc
+edgeprof*/
+*.log
+# 비밀값
+rcon.txt
+.turn-credentials
+*.pem
+cf/
+server.properties

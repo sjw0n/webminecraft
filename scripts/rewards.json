@@ -1,0 +1,8 @@
+﻿[
+ ["cooked_beef",5,"스테이크 5개"],["bread",6,"빵 6개"],["torch",16,"횃불 16개"],["oak_planks",16,"나무 판자 16개"],
+ ["coal",8,"석탄 8개"],["cobblestone",24,"조약돌 24개"],["stick",12,"막대기 12개"],["apple",4,"사과 4개"],
+ ["arrow",16,"화살 16개"],["oak_log",8,"원목 8개"],["cooked_porkchop",5,"구운 돼지고기 5개"],["carrot",6,"당근 6개"],
+ ["iron_ingot",3,"철 주괴 3개"],["stone_pickaxe",1,"돌 곡괭이"],["stone_axe",1,"돌 도끼"],["stone_sword",1,"돌 검"],
+ ["stone_shovel",1,"돌 삽"],["furnace",1,"화로"],["crafting_table",1,"제작대"],["bucket",1,"양동이"],
+ ["leather_chestplate",1,"가죽 갑옷"],["bow",1,"활"],["white_bed",1,"침대"],["gold_ingot",2,"금 주괴 2개"]
+]

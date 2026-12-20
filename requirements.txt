@@ -1,0 +1,4 @@
+# 빌드: brotli / 모드 Lua 검사: lupa / 헤드리스 시험: playwright (Edge 또는 Chromium 필요)
+brotli
+lupa
+playwright

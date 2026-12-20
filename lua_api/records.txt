@@ -1,0 +1,118 @@
+0	zeus_init
+1	could not load the WebAssembly module: 
+2	 is new since the game started: reload the page to add it
+3	math
+4	utf8
+5	coroutine
+6	_G
+7	choice
+8	settings.__index
+9	settings.__newindex
+10	hsv
+11	formatTime
+12	util
+13	shaped
+14	shapeless
+15	audio
+16	setMuted
+17	mic
+18	isSingleplayer
+19	game
+20	eyePos
+21	velocity
+22	setVelocity
+23	xpLevel
+24	xpProgress
+25	isSneaking
+26	offhandItem
+27	selectSlot
+28	timeOfDay
+29	removeLayer
+30	show
+31	openMods
+32	screens
+33	fromData
+34	DEPTH_BUFFER_BIT=256,STENCIL_BUFFER_BIT=1024,COLOR_BUFFER_BIT=16384,POINTS=0,LINES=1,LINE_LOOP=2,LINE_STRIP=3,TRIANGLES=4,TRIANGLE_STRIP=5,TRIANGLE_FAN=6,ZERO=0,ONE=1,SRC_COLOR=768,ONE_MINUS_SRC_COLOR=769,SRC_ALPHA=770,ONE_MINUS_SRC_ALPHA=771,DST_ALPHA=772,ONE_MINUS_DST_ALPHA=773,DST_COLOR=774,ONE_MINUS_DST_COLOR=775,SRC_ALPHA_SATURATE=776,CONSTANT_COLOR=32769,ONE_MINUS_CONSTANT_COLOR=32770,CONSTANT_ALPHA=32771,ONE_MINUS_CONSTANT_ALPHA=32772,FUNC_ADD=32774,FUNC_SUBTRACT=32778,FUNC_REVERSE_SUBTRACT=32779,MIN=32775,MAX=32776,ARRAY_BUFFER=34962,ELEMENT_ARRAY_BUFFER=34963,COPY_READ_BUFFER=36662,COPY_WRITE_BUFFER=36663,PIXEL_PACK_BUFFER=35051,PIXEL_UNPACK_BUFFER=35052,UNIFORM_BUFFER=35345,TRANSFORM_FEEDBACK_BUFFER=35982,STREAM_DRAW=35040,STATIC_DRAW=35044,DYNAMIC_DRAW=35048,STREAM_READ=35041,STATIC_READ=35045,DYNAMIC_READ=35049,FRONT=1028,BACK=1029,FRONT_AND_BACK=1032,CULL_FACE=2884,BLEND=3042,DITHER=3024,STENCIL_TEST=2960,DEPTH_TEST=2929,SCISSOR_TEST=3089,POLYGON_OFFSET_FILL=32823,SAMPLE_ALPHA_TO_COVERAGE=32926,SAMPLE_COVERAGE=32928,RASTERIZER_DISCARD=35977,NO_ERROR=0,INVALID_ENUM=1280,INVALID_VALUE=1281,INVALID_OPERATION=1282,OUT_OF_MEMORY=1285,CW=2304,CCW=2305,BYTE=5120,UNSIGNED_BYTE=5121,SHORT=5122,UNSIGNED_SHORT=5123,INT=5124,UNSIGNED_INT=5125,FLOAT=5126,HALF_FLOAT=5131,UNSIGNED_INT_24_8=34042,DEPTH_COMPONENT=6402,ALPHA=6406,RGB=6407,RGBA=6408,LUMINANCE=6409,LUMINANCE_ALPHA=6410,RED=6403,RG=33319,RED_INTEGER=36244,RGBA_INTEGER=36249,R8=33321,RG8=33323,RGB8=32849,RGBA8=32856,SRGB8_ALPHA8=35907,R16F=33325,RG16F=33327,RGBA16F=34842,R32F=33326,RG32F=33328,RGBA32F=34836,R32UI=33334,R32I=33333,DEPTH_COMPONENT16=33189,DEPTH_COMPONENT24=33190,DEPTH_COMPONENT32F=36012,DEPTH24_STENCIL8=35056,DEPTH_STENCIL=34041,FRAGMENT_SHADER=35632,VERTEX_SHADER=35633,COMPILE_STATUS=35713,LINK_STATUS=35714,VALIDATE_STATUS=35715,DELETE_STATUS=35712,ATTACHED_SHADERS=35717,ACTIVE_UNIFORMS=35718,ACTIVE_ATTRIBUTES=35721,NEVER=512,LESS=513,EQUAL=514,LEQUAL=515,GREATER=516,NOTEQUAL=517,GEQUAL=518,ALWAYS=519,KEEP=7680,REPLACE=7681,INCR=7682,DECR=7683,INVERT=5386,INCR_WRAP=34055,DECR_WRAP=34056,NEAREST=9728,LINEAR=9729,NEAREST_MIPMAP_NEAREST=9984,LINEAR_MIPMAP_NEAREST=9985,NEAREST_MIPMAP_LINEAR=9986,LINEAR_MIPMAP_LINEAR=9987,TEXTURE_MAG_FILTER=10240,TEXTURE_MIN_FILTER=10241,TEXTURE_WRAP_S=10242,TEXTURE_WRAP_T=10243,TEXTURE_WRAP_R=32882,TEXTURE_2D=3553,TEXTURE_3D=32879,TEXTURE_2D_ARRAY=35866,TEXTURE_CUBE_MAP=34067,TEXTURE_CUBE_MAP_POSITIVE_X=34069,TEXTURE_CUBE_MAP_NEGATIVE_X=34070,TEXTURE_CUBE_MAP_POSITIVE_Y=34071,TEXTURE_CUBE_MAP_NEGATIVE_Y=34072,TEXTURE_CUBE_MAP_POSITIVE_Z=34073,TEXTURE_CUBE_MAP_NEGATIVE_Z=34074,TEXTURE0=33984,TEXTURE1=33985,TEXTURE2=33986,TEXTURE3=33987,TEXTURE4=33988,TEXTURE5=33989,TEXTURE6=33990,TEXTURE7=33991,REPEAT=10497,CLAMP_TO_EDGE=33071,MIRRORED_REPEAT=33648,TEXTURE_MIN_LOD=33082,TEXTURE_MAX_LOD=33083,TEXTURE_BASE_LEVEL=33084,TEXTURE_MAX_LEVEL=33085,TEXTURE_COMPARE_MODE=34892,TEXTURE_COMPARE_FUNC=34893,COMPARE_REF_TO_TEXTURE=34894,FRAMEBUFFER=36160,READ_FRAMEBUFFER=36008,DRAW_FRAMEBUFFER=36009,RENDERBUFFER=36161,COLOR_ATTACHMENT0=36064,COLOR_ATTACHMENT1=36065,COLOR_ATTACHMENT2=36066,COLOR_ATTACHMENT3=36067,DEPTH_ATTACHMENT=36096,STENCIL_ATTACHMENT=36128,DEPTH_STENCIL_ATTACHMENT=33306,FRAMEBUFFER_COMPLETE=36053,NONE=0,UNPACK_ALIGNMENT=3317,PACK_ALIGNMENT=3333,UNPACK_FLIP_Y_WEBGL=37440,UNPACK_PREMULTIPLY_ALPHA_WEBGL=37441,MAX_TEXTURE_SIZE=3379,MAX_VERTEX_ATTRIBS=34921,MAX_TEXTURE_IMAGE_UNITS=34930,MAX_COMBINED_TEXTURE_IMAGE_UNITS=35661,MAX_DRAW_BUFFERS=34852,MAX_COLOR_ATTACHMENTS=36063,MAX_SAMPLES=36183,VIEWPORT=2978,SCISSOR_BOX=3088,CURRENT_PROGRAM=35725,VERSION=7938,SHADING_LANGUAGE_VERSION=35724,VENDOR=7936,RENDERER=7937,INVALID_INDEX=4294967295
+35	i8
+36	u16
+37	i16
+38	u32
+39	i32
+40	gameTexture
+41	local gl = gl\nfunction gl.program(vsSource, fsSource)\n  local function compile(kind, src, label)\n    local s = gl.createShader(kind)\n    gl.shaderSource(s, src)\n    gl.compileShader(s)\n    if not gl.getShaderParameter(s, gl.COMPILE_STATUS) then\n      local log = gl.getShaderInfoLog(s)\n      gl.deleteShader(s)\n      error(label .. ' shader failed to compile:\n' .. tostring(log), 3)\n    end\n    return s\n  end\n  local vs = compile(gl.VERTEX_SHADER, vsSource, 'vertex')\n  local fs = compile(gl.FRAGMENT_SHADER, fsSource, 'fragment')\n  local p = gl.createProgram()\n  gl.attachShader(p, vs)\n  gl.attachShader(p, fs)\n  gl.linkProgram(p)\n  gl.deleteShader(vs)\n  gl.deleteShader(fs)\n  if not gl.getProgramParameter(p, gl.LINK_STATUS) then\n    local log = gl.getProgramInfoLog(p)\n    gl.deleteProgram(p)\n    error('program failed to link:\n' .. tostring(log), 2)\n  end\n  return p\nend
+42	=gl
+43	function and code section sizes do not match
+44	start function index out of range
+45	export 
+46	 refers to a missing function
+47	function type index out of range
+48	unexpected end of module data
+49	WebAssembly exception handling is not supported
+50	unknown section id 
+51	section 
+52	 has trailing bytes
+53	modules with more than one memory are not supported
+54	section runs past the end of the module
+55	unsupported value type 0x
+56	 (WebAssembly GC and typed references are not supported)
+57	unsupported WebAssembly version (only version 1 modules are supported)
+58	not a WebAssembly module
+59	()->()
+60	zeus_alloc
+61	(i32)->(i32)
+62	(i32,i32,i32)->(i32)
+63	the module must define and export its memory as "memory"
+64	the module imports 
+65	, but Zeus only provides functions (memories, tables and globals cannot be imported)
+66	wasi_snapshot_preview1
+67	wasi_unstable
+68	, which Zeus does not provide
+69	__zeus_fuel
+70	__zeus_oom
+71	the module already exports a name reserved by Zeus (__zeus_fuel)
+72	spec
+73	return window.__zeusWasm.create(id,bytes,spec);
+74	i64
+75	only function imports are supported
+76	callbacks nested too deeply
+77	{var i=window.__zeusWasm.insts[id];var g=i&&i.exports[name];if(g&&typeof g==='object'&&'value' in g)g.value=value;}
+78	_ENV
+79	'<eof>' expected
+80	Reload the page to add its new blocks, items and entities
+81	: reload the page to add its new content
+82	Failed to write NBT String
+83	mergeArrays a=
+84	,b=
+85	 -> previous
+86	 -> a
+87	 -> b
+88	_VERSION
+89	Lua 5.4
+90	tostring
+91	tonumber
+92	ipairs
+93	pairs
+94	rawget
+95	rawset
+96	rawequal
+97	rawlen
+98	getmetatable
+99	setmetatable
+100	assert
+101	collectgarbage
+102	len
+103	rep
+104	gmatch
+105	gsub
+106	dump
+107	huge
+108	maxinteger
+109	mininteger
+110	modf
+111	deg
+112	rad
+113	tointeger
+114	ult
+115	randomseed
+116	charpattern
+117	[?-???-??][??-

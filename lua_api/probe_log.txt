@@ -1,0 +1,18 @@
+info: addButton empty :  false :  bad argument #1 to 'addButton' (VanillaScreen expected, got no value)
+info: addButton title str :  false :  bad argument #1 to 'addButton' (VanillaScreen expected, got string)
+info: addButton title tbl :  false :  bad argument #1 to 'addButton' (VanillaScreen expected, got string)
+info: addButton title text :  false :  bad argument #1 to 'addButton' (VanillaScreen expected, got string)
+info: addButton fn :  false :  bad argument #1 to 'addButton' (VanillaScreen expected, got string)
+info: ui.open resourcepacks :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open resource_packs :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open resourcePacks :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open options :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open title :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open video :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open language :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open singleplayer :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: ui.open multiplayer :  false :  bad argument #1 to 'open' (Screen expected, got string)
+info: screens.current :  true :  VanillaScreen
+info: screens.close :  true
+info: scrprobe ready
+info: Loaded Scr Probe 1.0.0

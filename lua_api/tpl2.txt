@@ -1,0 +1,166 @@
+er blend! index = %Failed to parse indirect command for |! GNumber format exception parsing SSBO index/size, or not correct format!BSSBO's cannot use buffer numbers higher than 12, they're reserved!0Number format exception parsing SSBO index/size!|Unknown texture stage ")", ignoring custom texture directive for 	customtex|Unknown texture directive for BOnly up to 16 images are allowed, but tried to add another image! |Image | is invalid! Format: | Internal format: | Pixel type: |Unknown image type! ZCustom variables should take the form of `variable.<type>.<name> = <expression>. Ignoring XCustom uniforms should take the form of `uniform.<type>.<name> = <expression>. Ignoring 	Reset all7(nothing logged yet - use print() or log() in your mod)|Copy log|.md|File: 'Click to switch between the mod's files|Save & reload|CloseyMods are .zip files (metadata.json + icon.png + main.lua) or single .lua files. You can also drop files onto this screen.|Choose a .zip or .lua file...|Waiting for file....Or paste Lua code or a share code (ZEUS1:...):*-- name: My Mod
+on("tick", function() end)|Import pasted text|https://example.com/mod.zip|Download	Examples:|Device linked|your account|§aThis device is now linked to #Your worlds will start syncing now.|On any device, go to|§b|and enter this code:|§e§l|§7Waiting for approval...|Open Link Page|The code expired.|The link was denied.|Get a New Code|Worldgen task failed: {}
+{}| by |This replaces the installed '. Its settings and saved data are kept.|This mod asks for: |Made for Minecraft |; you are on |. It may not work.GOnly install mods from people you trust. Mods run code inside the game.|Installed with errors
+Installed |Find it in the Mods menu|Install failed&argument.entity.selector.nearestPlayer|@p#argument.entity.selector.allPlayers|@a%argument.entity.selector.randomPlayer|@r|argument.entity.selector.self|@s$argument.entity.selector.allEntities&argument.entity.selector.nearestEntity|@n!Failed to increment feature count|minecraft:suspicious_stew|multiplayer.relay.closed|Relay LAN closed|multiplayer.relay.updated|Relay LAN settings updated!multiplayer.relay.joinCodeMessage|Relay LAN join code: %s|multiplayer.relay.unknownError|multiplayer.relay.openFailed|Could not open relay LAN: %s|Eagler pack delete|Failed to import world "{}"0Failed to clean up partially imported world "{}"|Unused frames in sprite {}: {}0Invalid frame duration on sprite {} frame {}: {}-Invalid frame index on sprite {} frame {}: {}'disconnect.loginFailed.microsoftAccount@This server requires a Microsoft-authenticated Minecraft account|decrypt|encrypt|icon-|Failed to decode server icon#multiplayer.status.anonymous_player|multiplayer.status.and_more	Modifier | is not valid for |Blocks|smooth_granite|smooth_diorite|smooth_andesite|minecraft:moving_piston	houstonia|seamless|wood_old|stone_brick|minecraft:smooth_stone|minecraft:smooth_sandstone|minecraft:smooth_quartz|minecraft:wall_torch|down_x|up_z|up_x|down_z|minecraft:redstone_wall_torch|mossy_brick|cracked_brick|chiseled_brick
+stonebrick|mossy_stonebrick|cracked_stonebrick|chiseled_stonebrick
+all_inside|minecraft:mushroom_stem|all_outside|all_stem|minecraft:potted_cactus|legacy_data|mushroom_brown|mushroom_red|rose|nodrop|%%FILTER_ME%%|chiseled|lines_y|lines_x|lines_z|syringa|double_grass|double_fern|double_rose|paeonia|minecraft:white_wall_banner|minecraft:smooth_red_sandstone|.description|gamerule.category|editGamerule.defaultXDownload failed. Check the pack URL/network; web clients need HTTPS and CORS permission.|Eagler resource-pack store"Browser download queue rejected {}|!#%Invalid path in pack: %s:%s, ignoring	.ds_storez[EagPerfClient] model combine bakedStates={} bakedBlocks={} fluids={} missingLog={}ms fluids={}ms dispatch={}ms total={}ms|verificationUri|verificationUriComplete|intervalSeconds|expiresInSeconds|zeus.accounts.remove.title|zeus.accounts.remove.message|Uploading this device's version|Switching to the cloud version|§7Keep this tab open./Cannot get level data without file fixing first|That version needs 	Restoring|history,multiplayer.requiredTexturePrompt.disconnect|' is not a valid header name|the ; header must be at most 8192 characters without line breaks!headers must map names to strings| must be an item id or a #tag| is not used in the pattern%key letters must be single characters|Unable to bake item model: '{}'|recover_world.restoring	no issuesPFailed to recover world, files not as expected. level.dat: {}, level.dat_old: {}|Timeline has no track for |onreadystatechange| must be a file name|: unknown face | (use 2Failed to upgrade the file structure of the world.|Failed to update file structure)return ext.disableiOES(capability,index);(return ext.enableiOES(capability,index);|srcRgb|dstRgb|srcAlpha|dstAlphaIreturn ext.blendFuncSeparateiOES(buffer,srcRgb,dstRgb,srcAlpha,dstAlpha);ICould not invoke ManagementFactory.getRuntimeMXBean().getName(); Android?.Could not invoke Process.myPid(); not Android?IFailed to find the current process ID from '{}'; using a random value: {}/value is not supported [MAC-48, EUI-48, EUI-64]|expected separator '
+ but got '|' at index: =Failed to get the hardware address of a network interface: {}|%02x:<Class {} missing method {}, assume we can not skip execution| is not running (< does not export zeus_invoke, so it cannot receive callbacks#zeus_alloc returned a bad pointer (	error in 
+ callback |Character count over limit: |ServiceLoader {}(s) {}: []|ServiceLoader {}(s) {}: {}|string length greater than 16: ,Minimum pitch is larger than maximum pitch! |aboveSolidAmount was |, expected >= 0|Connection failed&Failed to open status connection to {}.Failed to open browser status connection to {}|HUD element+Draws text on the HUD with a toggle setting�|-- name: {{NAME}}
+-- version: 1.0.0
+
+settings.toggle("enabled", { label = "Show text", default = true })
+
+hud.add(function(ctx)
+  if not settings.enabled then return end
+  ctx:text("Hello from {{NAME}}!", 4, 4, "#55FF55")
+end)
+|Keybind|Runs code when you press a key�|-- name: {{NAME}}
+-- version: 1.0.0
+
+keys.bind({
+  id = "greet",
+  label = "Say hello",
+  default = "g",
+  onPress = function()
+    chat.print("Hello, " .. player.name() .. "!")
+  end,
+})
+|Custom screen Opens your own menu with buttons�|-- name: {{NAME}}
+-- version: 1.0.0
+
+local clicks = 0
+
+local menu = ui.screen({
+  title = "{{NAME}}",
+  init = function(screen)
+    screen:label({ text = "You clicked " .. clicks .. " times", centered = true })
+    screen:button({ text = "Click me", onClick = function()
+      clicks = clicks + 1
+      screen:rebuild()
+    end })
+    screen:button({ text = "Close", onClick = function() screen:close() end })
+  end,
+})
+
+keys.bind({ id = "open", label = "Open menu", default = "m", onPress = function() ui.open(menu) end })
+|An empty mod@-- name: {{NAME}}
+-- version: 1.0.0
+
+on("tick", function()
+end)
+|Unable to get path for: {}'Need at least one child to build a node|Unreferenced key: |Errors during registry creationp{var el=document.getElementById('_eaglerx_sp_crash_overlay');if(el){el.style.display='none';el.textContent='';}}|convertedFromAlphaFormat|_door|false0|minecraft:air0	SkullType|0north|Sides|Indices|UpgradeData|stat.mineBlock|Failed to parse tag: {}|yyyy
+MM/dd/yyyy|hh:mm:ss aa|
+
+ #  Eagler EPK v2.0 (c) |
+ #  export: on |
+
+ #  world name: |This happened somehow|commands.publish.failed.menu.multiplayerOptions.publish.started.online+menu.multiplayerOptions.publish.started.lan|locate_offset|frequency_reduction_method|exclusion_zoneFCan't recreate world before file fixing; shouldn't be able to get here|META-INF/native/|.jnilib|META-INF/native/lib|.dynlib!could not load a native library: �|%s exists but cannot be executed even when execute permissions set; check volume for "noexec" flag; use -D%s=[path] to set native working directory separately.|io.netty.native.workdir;Error checking if {} is on a file store mounted with noexec8Chunk Packet trying to allocate too much memory on read.|EntityId|Menu {} has no matching screen|No renderer registered for {})Incomplete virtual blockstate definition 
+ expected=| nonmissing=,Overlapping virtual blockstate definitions: |RSA signature self-check failed|mcworld-|Failed to create temporary dir;Character.codePointOf is unsupported in the browser runtime|string length greater than 8: LIgnored fix registered for version: {} as the DataVersion of the game is: {}$Villager CanPickUpLoot default value|EntityMinecartIdentifiersFix|EntityHorseSaddleFix|EntityTippedArrowFix|EntityArmorStandSilentFix|SignTextStrictJsonFix|WrittenBookPagesStrictJsonFix|EntityZombieVillagerTypeFix|EntityElderGuardianSplitFix|EntitySkeletonSplitFix|EntityZombieSplitFix|EntityHorseSplitFix|EntityShulkerColorFix|BlockEntityShulkerBoxColorFix|BlockEntityBlockStateFix|EntityWolfColorFix|BlockEntityBannerColorFix|BlockEntityJukeboxFix|EntityItemFrameDirectionFix|EntityPaintingMotiveFix|Colorless shulker entity fix|EntityPufferfishRenameFix|EntityCodSalmonFix\Tried to add file fixer with unknown schema. Add it through FileFixerUpper#addSchema insteadUTried to add too recent file fix for version: %s. The data version of the game is: %sXTried to add too recent file fix for version: %s. The most recent file fix version is %s|BlockEntityKeepPacked|AdvancementsFix|EntityTheRenameningBlock|EntityCatSplitFix|WeaponSmithChestLootTableFix
+CatTypeFix|Villager profession data fix (|EntityRavagerRenameFix|OminousBannerRenameFix!OminousBannerBlockEntityRenameFix|Zombie Villager XP rebuild|Remove Golem Gossip Fix|Memory expiry data fix (|EntityZombifiedPiglinRenameFix|Gossip for for |JigsawPropertiesFix|jigsaw_rotation_fix|StriderGravityFix|Villager Follow Range Fix|EntityShulkerRotationFix|AddFlagIfNotPresentFix_|EntityGoatMissingStateFix|GoatHornIdFix|Remove filtered text from books|Remove filtered text from signs#EntityBrushableBlockFieldsRenameFix|PrimedTnt BlockState fixer|Horse armor fix for |FixWolfHealth|BannerPatternFormatFix|TippedArrowPotionToItemFix|AreaEffectCloudPotionFix|PlayerHeadBlockProfileFix|LodestoneCompassComponentFix|minecraft:lodestone_target|minecraft:lodestone_tracker|Trial Spawner config tag fixer#RemoveEmptyItemInSuspiciousBlockFix|JukeboxTicksSinceSongStartedFix|AttributeIdPrefixFix|TrialSpawnerConfigInRegistryFix*FireResistantToDamageResistantComponentFix|minecraft:fire_resistant|minecraft:damage_resistant|LockComponentPredicateFix|minecraft:lock|EntitySalmonSizeFix InvalidLockComponentPredicateFix|BlockEntityFurnaceBurnTimeFix|AreaEffectCloudDurationScaleFix|ThrownPotionSplitFix|Adding field `|` to type `|CopperGolemWeatherStateFix|TridentAnimationFix,Villager VillagerDataFinalized default value3Zombie Villager VillagerDataFinalized default value|Blending Data Fix v|RenameNameplateToNameTag|Deleting level {}%Looking for an illegal pixel format: |Failed to find pixel type )Ignoring duplicated custom uniform name: |Ignoring invalid uniform type: (Failed to parse custom variable/uniform | with expression |: ? <*Click, then press a key (Escape clears it)|: #|Info HUD$Shows FPS, coordinates and direction�	-- name: Info HUD
+-- id: info_hud
+-- version: 1.0.1
+-- author: Zeus
+-- description: Shows FPS, coordinates, facing and biome in the corner of the screen.
+
+settings.toggle("fps", { label = "Show FPS", default = true })
+settings.toggle("coords", { label = "Show coordinates", default = true })
+settings.toggle("biome", { label = "Show biome", default = false })
+settings.choice("corner", { label = "Corner", options = { "top-left", "top-right" }, default = "top-left" })
+settings.color("textColor", { label = "Text color", default = "#FFFFFF" })
+
+hud.add("info_hud", function(ctx)
+  if not player.exists() then return end
+  local lines = {}
+  if settings.fps then lines[#lines + 1] = game.fps() .. " FPS" end
+  if settings.coords then
+    local x, y, z = player.pos()
+    lines[#lines + 1] = string.format("XYZ %.1f %.1f %.1f", x, y, z)
+    lines[#lines + 1] = "Facing " .. player.facing()
+  end
+  if settings.biome then lines[#lines + 1] = "Biome " .. (player.biome() or "?") end
+  local right = settings.corner == "top-right"
+  for i, line in ipairs(lines) do
+    local x = right and (ctx.width - ctx:textWidth(line) - 4) or 4
+    ctx:text(line, x, 4 + (i - 1) * 10, settings.textColor)
+  end
+end)
+
+Keystrokes#Shows WASD, space and mouse buttons�|-- name: Keystrokes
+-- id: keystrokes
+-- version: 1.0.0
+-- author: Zeus
+-- description: Shows which movement keys and mouse buttons you are pressing.
+
+settings.slider("x", { label = "X position", min = 0, max = 400, step = 1, default = 4 })
+settings.slider("y", { label = "Y position", min = 0, max = 300, step = 1, default = 60 })
+
+local function box(ctx, label, x, y, w, down)
+  ctx:rect(x, y, w, 18, down and 0xC0FFFFFF or 0x80000000)
+  ctx:centeredText(label, x + w // 2, y + 5, down and 0xFF000000 or 0xFFFFFFFF)
+end
+
+hud.add("keystrokes", function(ctx)
+  if game.screen() then return end
+  local x, y = settings.x, settings.y
+  box(ctx, "W", x + 20, y, 18, keys.isDown("w"))
+  box(ctx, "A", x, y + 20, 18, keys.isDown("a"))
+  box(ctx, "S", x + 20, y + 20, 18, keys.isDown("s"))
+  box(ctx, "D", x + 40, y + 20, 18, keys.isDown("d"))
+  box(ctx, "LMB", x, y + 40, 28, mouse.isDown("left"))
+  box(ctx, "RMB", x + 30, y + 40, 28, mouse.isDown("right"))
+  box(ctx, "-----", x, y + 60, 58, keys.isDown("space"))
+end)
+|Zoom|Hold C to zoom in�	-- name: Zoom
+-- id: zoom
+-- version: 1.0.1
+-- author: Zeus
+-- description: Hold the zoom key (C by default) to zoom in. Scroll while zooming to change how far.
+
+settings.key("zoomKey", { label = "Zoom key", default = "c" })
+settings.slider("amount", { label = "Zoom FOV", min = 30, max = 60, step = 1, default = 30 })
+
+local normalFov
+local zooming = false
+local current = 0
+
+on("frame", function()
+  local key = settings.zoomKey
+  local want = key ~= "" and keys.isDown(key) and game.screen() == nil
+  if want and not zooming then
+    normalFov = game.option("fov")
+    zooming = true
+  end
+  if zooming then
+    local target = want and math.max(30, math.min(settings.amount, normalFov)) or normalFov
+    current = current == 0 and normalFov or current + (target - current) * 0.3
+    game.setOption("fov", math.floor(current + 0.5))
+    if not want and math.abs(current - normalFov) < 0.5 then
+      game.setOption("fov", normalFov)
+      zooming = false
+      current = 0
+    end
+  end
+end)
+
+on("mouse_scroll", function(e)
+  if zooming and keys.isDown(settings.zoomKey) then
+    settings.amount = util.clamp(settings.amount - e.dy * 2, 30, 60)
+    e:cancel()
+  end
+end)
+
+on("unload", function()
+  if zooming and normalFov then game.setOption("fov", normalFov) end
+end)
+
+Chat Tools#Chat timestamps and a /calc command�|-- name: Chat Tools
+-- id: chat_tools
+-- version: 1.0.0
+-- author: Zeus
+-- description: Adds timestamps to chat and a /calc command for quick math.
+
+settings.toggle("timestamps", { label = "Timestamps", default = true })
+
+on("chat_receive", function(e)
+  if settings.timestamps then
+    e.message = "\u{00A7}7[" .

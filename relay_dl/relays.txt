@@ -1,0 +1,4 @@
+# Add your STUN/TURN servers here
+# Example for a STUN server (no password)
+[STUN]
+url=stun:stun.l.google.com:19302

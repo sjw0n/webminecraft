@@ -45,15 +45,51 @@
 	LAN.dbg = dbg;
 	// 브라우저는 마이크/카메라 권한이 없으면 같은 와이파이 안의 내 주소를 "이름.local" 로 가려서 보냄 → 상대가 그 이름을 못 풀면 연결이 안 됨.
 	// 권한을 한 번 허용하면 실제 주소(192.168.x.x)가 전달돼 같은 와이파이 연결이 훨씬 잘 됨 (소리/영상은 녹음·저장하지 않고 바로 끔)
-	var micAsked = false;
-	LAN.ensureMic = function () {
-		if (micAsked) return; micAsked = true;
+	// 마이크 허용이 안 돼 있으면 멀티플레이를 시작할 때마다 안내 창(닫기 버튼 있음)을 다시 띄움
+	var micModal = null, micOpen = false;
+	function micState() {
+		try { if (navigator.permissions && navigator.permissions.query) return navigator.permissions.query({ name: "microphone" }).then(function (r) { return r.state; }).catch(function () { return "unknown"; }); } catch (e) {}
+		return Promise.resolve("unknown");
+	}
+	function grabMic(onOk, onFail) {
 		try {
-			if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-			if (window.isSecureContext === false) return;
-			navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { st.getTracks().forEach(function (t) { t.stop(); }); dbg("마이크 허용됨 → 내 실제 주소가 전달됨"); })
-				.catch(function (e) { dbg("마이크 허용 안 됨(" + (e && e.name || "?") + ") → 주소가 가려져 연결이 안 될 수 있음"); });
-		} catch (e) {}
+			if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { onFail("unsupported"); return; }
+			navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { st.getTracks().forEach(function (t) { t.stop(); }); onOk(); }).catch(function (e) { onFail((e && e.name) || "error"); });
+		} catch (e) { onFail("error"); }
+	}
+	function closeMicModal() { micOpen = false; if (micModal) micModal.style.display = "none"; }
+	function showMicModal(state) {
+		if (micOpen) return; micOpen = true;
+		if (!micModal) {
+			micModal = document.createElement("div"); micModal.id = "shin-mic";
+			micModal.style.cssText = "position:fixed;inset:0;z-index:2147483580;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.78);padding:3vmin;box-sizing:border-box;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif";
+			micModal.innerHTML = '<div style="width:min(520px,94vw);background:#fff;color:#16181d;border-radius:18px;padding:clamp(16px,3vmin,26px);box-shadow:0 20px 60px rgba(0,0,0,.5)">'
+				+ '<div style="font-weight:800;font-size:clamp(18px,3.2vmin,24px);margin-bottom:8px">마이크 허용이 필요해요</div>'
+				+ '<div class="why" style="font-size:clamp(14px,2.5vmin,17px);line-height:1.6;color:#3b4150">멀티플레이(LAN)를 하려면 마이크 사용을 <b>허용</b>해야 해요.<br>소리는 녹음하거나 저장하지 않고, 내 기기 주소를 상대에게 정확히 알려 주는 데만 써요.</div>'
+				+ '<div class="msg" style="margin-top:10px;font-weight:700;color:#b3261e;font-size:clamp(13px,2.3vmin,16px);min-height:1.4em"></div>'
+				+ '<div style="display:flex;gap:10px;margin-top:12px"><button type="button" class="ok" style="flex:1;font:inherit;font-weight:800;font-size:clamp(14px,2.6vmin,18px);padding:12px;border:0;border-radius:12px;background:#3a4bd6;color:#fff;cursor:pointer">마이크 허용하기</button>'
+				+ '<button type="button" class="x" style="flex:1;font:inherit;font-weight:800;font-size:clamp(14px,2.6vmin,18px);padding:12px;border:0;border-radius:12px;background:#e9ecf5;color:#16181d;cursor:pointer">닫기</button></div></div>';
+			document.documentElement.appendChild(micModal);
+			["mousedown", "mouseup", "click", "pointerdown", "pointerup", "touchstart", "touchend", "wheel", "contextmenu"].forEach(function (t) { micModal.addEventListener(t, function (e) { e.stopPropagation(); }); });
+			micModal.querySelector(".x").addEventListener("click", closeMicModal);
+			micModal.querySelector(".ok").addEventListener("click", function () {
+				var msg = micModal.querySelector(".msg"); msg.textContent = "";
+				grabMic(function () { dbg("마이크 허용됨 → 내 실제 주소가 전달됨"); closeMicModal(); },
+					function (why) {
+						msg.textContent = why === "NotAllowedError" ? "허용되지 않았어요. 주소창 왼쪽의 자물쇠(사이트 설정)에서 마이크를 '허용'으로 바꾼 뒤 새로고침해 주세요." : why === "NotFoundError" ? "마이크를 찾지 못했어요. 마이크가 연결된 기기에서 시도해 주세요." : "마이크를 사용할 수 없어요 (" + why + ")";
+						dbg("마이크 허용 안 됨(" + why + ")");
+					});
+			});
+		}
+		micModal.querySelector(".msg").textContent = state === "denied" ? "마이크가 '차단'되어 있어요. 주소창 왼쪽의 자물쇠(사이트 설정)에서 마이크를 '허용'으로 바꾼 뒤 새로고침해 주세요." : "";
+		micModal.style.display = "flex";
+	}
+	LAN.ensureMic = function () {
+		if (micOpen) return;
+		micState().then(function (st) {
+			if (st === "granted") { grabMic(function () { dbg("마이크 허용됨 → 내 실제 주소가 전달됨"); }, function () {}); return; }
+			showMicModal(st);
+		});
 	};
 	function describeCands(b64s) { // 상대가 보낸 후보 묶음을 "종류 주소" 목록으로
 		try {

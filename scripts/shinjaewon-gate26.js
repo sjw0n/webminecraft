@@ -142,10 +142,10 @@
 		})();
 	}
 	setInterval(function () {
-		if (!started || enforcing) return;
+		if (!ENABLED || !started || enforcing) return;
 		serverNow().then(function (t) { if (t !== null && isBlocked(t)) enforce(); });
 	}, 10000);
-	function recheck() { if (!started || enforcing) return; serverNow().then(function (t) { if (t !== null && isBlocked(t)) enforce(); }); }
+	function recheck() { if (!ENABLED || !started || enforcing) return; serverNow().then(function (t) { if (t !== null && isBlocked(t)) enforce(); }); }
 	document.addEventListener("visibilitychange", function () { if (!document.hidden) recheck(); });
 	window.addEventListener("focus", recheck);
 	window.addEventListener("pageshow", function (e) { if (e.persisted) { try { location.reload(); } catch (x) {} } });
